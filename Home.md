@@ -9,6 +9,7 @@ A dark-fantasy, Souls-like action game made in **Unity 2022.3** by the Mesima co
 - [[Controls|Controls]]
 - [[Project Structure|Project-Structure]]: where everything lives
 - [[Contributing|Contributing]]: branches, Unity and Git LFS rules
+- [[Feature Test Lab|Feature-Test-Lab]]: test any feature in one scene
 
 ## Game design
 | Page | What's in it |
@@ -32,6 +33,7 @@ A dark-fantasy, Souls-like action game made in **Unity 2022.3** by the Mesima co
 | NPC dialogue with mission conditions | [[NPC Dialogue|NPC-Dialogue]] |
 | Generated world map: The Descent | [[World Generator|World-Generator]] |
 | Scenes and what each needs | [[Scenes|Scenes]] |
+| **Test scene for every feature** | [[Feature Test Lab|Feature-Test-Lab]] |
 | Custom editor menus | [[Editor Tools|Editor-Tools]] |
 | Claude connected to the Unity editor | [[Claude and the Unity MCP|Claude-Unity-MCP]] |
 | Bugs and limitations | [[Known Issues|Known-Issues]] |

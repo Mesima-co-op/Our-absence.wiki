@@ -22,6 +22,7 @@ Assets/
 │   ├── Menus/StartMenu.unity
 │   ├── World/                 TheDescent.unity + its terrain, sky and NavMesh
 │   ├── Game.unity             Original test map (+ Game/ NavMesh, Data/ terrain data)
+│   ├── Testing/               FeatureTestLab.unity (+ its NavMesh and materials)
 │   └── Sandbox/               TestTerrain, Testing
 ├── Scripts/                   All game code (see below)
 ├── Settings/
@@ -52,10 +53,11 @@ Scripts/
 │   └── Legacy/     DefMovement (unused)
 ├── Rendering/      Pixelate effect
 ├── Saving/         SaveSlots, SaveAndLoad, SavePlayerData, SceneManager (pickable-item state)
+├── Testing/        FeatureTestHelper (Feature Test Lab panel + hotkeys)
 ├── UI/             StartMenuController, MainMenuController (in-game menu), EquipmentControl
-├── World/          SceneLoader (loading screen), ObjectsState (global UI state), FollowObject, WorldStart
+├── World/          SceneLoader (loading screen), SceneDoor (doorways), ObjectsState (global UI state), FollowObject, WorldStart
 └── Editor/
-    ├── Tools/      StartMenuSceneBuilder, ItemAddressablesSync, MissingComponentsFinder, GameViewExtensions
+    ├── Tools/      StartMenuSceneBuilder, FeatureTestSceneBuilder, ItemAddressablesSync, MissingComponentsFinder, GameViewExtensions
     └── World/      TheDescentGenerator, TheDescentPopulator
 ```
 

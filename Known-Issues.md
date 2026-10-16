@@ -17,4 +17,5 @@
 - The console warns *"Cannot find matching control scheme for Player / CameraTaerget"*. Two `PlayerInput` components pair with the same devices; it's harmless but noisy.
 - The project renders with the **built-in pipeline** although URP and Crest URP settings are installed. Decide on one before content production ramps up.
 - **Generate The Descent overwrites the scene.** Keep hand-made content elsewhere ([[World Generator|World-Generator]]).
+- The `Aggressive` enemy personality asset is missing from `Data/AI/Personalities` (6 of the 7 listed presets exist). Recreate it with **Tools → HTN Enemy AI → Create Personality Presets**.
 - `Dry_Tree_02` to `Dry_Tree_06` in the BIG pack have missing textures (they render white); the generator skips them.

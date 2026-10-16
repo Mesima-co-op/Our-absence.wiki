@@ -31,4 +31,5 @@ What it does:
 - Area names come from `SceneLoader.DisplayName(scene)`. Add new regions there (`"TheDescent" → "The Descent"`).
 - Lore lines are in `SceneLoader.LoreLines`.
 - Used by: New Game, Continue, Load, **Save & Quit**, and the reload after the player dies.
+- **Scene doors:** put a `SceneDoor` (`Scripts/World/SceneDoor.cs`) on a trigger collider and type the target scene name. When the player walks in, the game saves and the scene loads behind the loading screen. Use it for region entrances.
 - A scene must be in the **build settings** to be loaded; otherwise `SceneLoader` logs an error and does nothing.

@@ -14,6 +14,7 @@ There are **3 slots**. Each slot is a folder:
 On Windows, `persistentDataPath` is `%USERPROFILE%\AppData\LocalLow\DefaultCompany\unity files OUR ABSENCE`.
 
 - The active slot is chosen in the start menu (`SaveSlots.BeginSession`). Pressing Play directly in a gameplay scene uses **slot 1**.
+- The [[Feature Test Lab|Feature-Test-Lab]] uses a hidden **test slot** (`slot_99`, `SaveSlots.TestSlot`) that the start menu never lists, so testing can't overwrite real progress.
 - Saves from before slots existed (files directly in `persistentDataPath`) are **moved into slot 1 automatically** on first launch.
 
 ## When the game saves

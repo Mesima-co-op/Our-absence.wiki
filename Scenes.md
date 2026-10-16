@@ -5,6 +5,7 @@
 | `Scenes/Menus/StartMenu.unity` | ✅ index 0 | Title screen. Built by **Our Absence → UI → Build Start Menu Scene**. |
 | `Scenes/Game.unity` | ✅ index 1 | Original test map: ocean (Crest), shore, graves, gallows, campfires, NPC, one patrolling enemy. Planned to become the prologue *Gallows Shore*. |
 | `Scenes/World/TheDescent.unity` | ✅ index 3 | Main world map; see [[World Generator|World-Generator]]. Generated, then populated with the player, HUD and enemies. |
+| `Scenes/Testing/FeatureTestLab.unity` | ✅ (dev only) | [[Feature Test Lab|Feature-Test-Lab]]: one station per feature, debug hotkeys, isolated test save slot. |
 | `Scenes/SampleScene.unity` | ❌ | Unity sample, kept for reference. |
 | `Scenes/Sandbox/TestTerrain.unity`, `Testing.unity` | ❌ | Experiments. |
 

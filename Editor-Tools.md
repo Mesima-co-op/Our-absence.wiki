@@ -8,6 +8,7 @@ Custom menus in the Unity editor.
 | **World → Generate The Descent** | `Editor/World/TheDescentGenerator.cs` | Rebuilds `TheDescent.unity` (terrain, trees, grass, landmarks, lighting), then populates it. **Overwrites the scene.** |
 | **World → Populate The Descent (player, UI, enemies)** | `Editor/World/TheDescentPopulator.cs` | Re-copies the player and UI from `Game.unity`, rebakes the encounter NavMeshes and re-places the enemies |
 | **UI → Build Start Menu Scene** | `Editor/Tools/StartMenuSceneBuilder.cs` | Rebuilds `Scenes/Menus/StartMenu.unity` and the overlay panel settings, and puts StartMenu first in the build |
+| **Testing → Build Feature Test Lab** | `Editor/Tools/FeatureTestSceneBuilder.cs` | Rebuilds `Scenes/Testing/FeatureTestLab.unity`; see [[Feature Test Lab|Feature-Test-Lab]] |
 | **Items → Register All Items For Saving (Addressables)** | `Editor/Tools/ItemAddressablesSync.cs` | Adds every `InventoryItem` to the `InventoryItems` Addressables label. Run it after creating items. |
 
 ## Other
