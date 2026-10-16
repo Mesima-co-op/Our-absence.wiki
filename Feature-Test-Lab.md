@@ -17,6 +17,7 @@ Shown in the top-right corner (`Scripts/Testing/FeatureTestHelper.cs`).
 | **G** | Give one of every item (then open the inventory with **I**) |
 | **P** | Teleport back to the spawn |
 | **M** | Complete the test mission (`test_mission`): the NPC's dialogue changes |
+| **O** | Cycle outfits on the player: naked → Peasant → Ranger (a quick look; doesn't change the Equipment menu) |
 | **F9** | Wipe the test save and reload the lab |
 
 The normal game keys work too: **E** pick up and talk, **I/Esc** menu (including *Save & Quit*), **F5** save, mouse buttons to attack, **middle mouse** to lock on, **U** to sheathe. See [[Controls|Controls]].
@@ -28,6 +29,7 @@ The normal game keys work too: **E** pick up and talk, **I/Esc** menu (including
 | Ahead left | **Weapons** | Both swords as pickups (**E**); equip them in LW1/RW1 (**I**); draw and attack |
 | Ahead | **Training dummies** | Two enemies with their AI off. **1000 HP** for lock-on and hit testing; **40 HP** dies in two sword hits and falls as a ragdoll |
 | Ahead right | **Campfire** | Stand in it: 5 damage per second, with the HUD bar updating |
+| Left (past the weapons) | **Wardrobe** sign | **G** gives the 9 clothing items; wear them from **I → Equipment** (Helmet, Chestplate, Gauntlets, Leggings, Boots), or press **O**. Details: [[Player Character and Clothing|Player-Character-and-Clothing]] |
 | Left | **NPC dialogue** | **E** to talk. Line 2 changes after **M** completes the test mission. |
 | Right | **One-way ledge** | Walk up the ramp behind the tower and drop off the 4 m front; you can't climb back |
 | Behind | **Door to The Descent** | A `SceneDoor`: saves, then loads The Descent behind the loading screen |
@@ -40,6 +42,7 @@ The normal game keys work too: **E** pick up and talk, **I/Esc** menu (including
 4. Run **Build Feature Test Lab**, test it, commit the builder and the rebuilt scene together.
 
 ## Notes
+- The lab's player is **Player_Base** (the dressable character). The builder copies the Paladin from Game.unity, then swaps it with **Use Player_Base In Open Scene**.
 - The lab is in the **build settings** (needed for the death reload and the door). Remove it before a release build.
 - Live enemies see you from about 10 m; the row is 48 m from the spawn, so they stay idle until you walk up.
 - `Aggressive` is missing from `Data/AI/Personalities`. Run **Tools → HTN Enemy AI → Create Personality Presets** and rebuild the lab to add it.

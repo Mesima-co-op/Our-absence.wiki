@@ -1,16 +1,19 @@
 # Player and Combat
 
 ## Player controller
-`Scripts/Player/Player_controller.cs`, on the **Player** (Paladin) prefab together with a `CharacterController`.
+`Scripts/Player/Player_controller.cs`, on the player prefabs (**Player_Base**, the dressable character, and the older Paladin) together with a `CharacterController`. See [[Player Character and Clothing|Player-Character-and-Clothing]] for the character, clothing and animation sync.
 
 | Setting | Default | Notes |
 |---|---|---|
-| `speed` | 2.5 | Walk speed; running is ×2, rolling ×0.7 |
+| `speed` | 1.8 | Walk speed (m/s) |
+| `runSpeed` | 4.2 | Run speed while holding Run (0 = ×2 walk) |
+| `acceleration` | 14 | m/s² for starting and stopping |
 | `rotateSpeed` | 3 | Turn speed toward the move direction (not used while locked on) |
 | `gravity` | 9.81 | Applied while moving |
 | `rangeOfItemDetection` | 2 | Radius for picking up items with **E** |
 
 - Movement is camera-relative. The player can't move while an attack animation is playing.
+- `LocomotionSync` drives the walk/run animation from the real velocity and scales its playback so the feet don't slide; rolls and dodges use root motion. Speeds are set by **Our Absence → Animation → Calibrate Player Locomotion**.
 - Animations are driven by `AnimationManager` (`Scripts/Animation/PlayerAnimationControler.cs`) through the `PlayerAnimator` controller (`Horizontal`, `Vertical`, `speed`, `isAttackingLeft/Right`, `attackType`, `isWeaponDrawn`, `roll`, `dodgeBackwards`).
 
 ## Camera and lock-on

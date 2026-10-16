@@ -17,6 +17,7 @@
 
 **Features**
 - [[Player and Combat|Player-and-Combat]]
+- [[Player Character and Clothing|Player-Character-and-Clothing]]
 - [[Enemy AI|Enemy-AI]]
 - [[Inventory and Equipment|Inventory-and-Equipment]]
 - [[Save System|Save-System]]
