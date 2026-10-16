@@ -1,0 +1,24 @@
+# Editor Tools
+
+Custom menus in the Unity editor.
+
+## Our Absence
+| Menu | Script | What it does |
+|---|---|---|
+| **World → Generate The Descent** | `Editor/World/TheDescentGenerator.cs` | Rebuilds `TheDescent.unity` (terrain, trees, grass, landmarks, lighting), then populates it. **Overwrites the scene.** |
+| **World → Populate The Descent (player, UI, enemies)** | `Editor/World/TheDescentPopulator.cs` | Re-copies the player and UI from `Game.unity`, rebakes the encounter NavMeshes and re-places the enemies |
+| **UI → Build Start Menu Scene** | `Editor/Tools/StartMenuSceneBuilder.cs` | Rebuilds `Scenes/Menus/StartMenu.unity` and the overlay panel settings, and puts StartMenu first in the build |
+| **Items → Register All Items For Saving (Addressables)** | `Editor/Tools/ItemAddressablesSync.cs` | Adds every `InventoryItem` to the `InventoryItems` Addressables label. Run it after creating items. |
+
+## Other
+| Menu | Script | What it does |
+|---|---|---|
+| **Tools → Items → Check for Duplicate IDs** | `Inventory/ItemsManager.cs` | Lists items that share an ItemID |
+| **Tools → HTN Enemy AI → Create Personality Presets** | `AI/HTN/PersonalityPresetGenerator.cs` | Creates the 6 preset personalities in `Data/AI/Personalities/` |
+| **Create → HTN Enemy AI → Personality** | `AI/HTN/EnemyPersonality.cs` | New personality asset |
+| **Create → Item → create new Item** | `Inventory/InventoryItem.cs` | New item definition |
+| Missing components finder | `Editor/Tools/MissingComponentsFinder.cs` | Finds GameObjects with missing scripts |
+| Game view extensions | `Editor/Tools/GameViewExtensions.cs` | Game view helpers |
+
+## Driving the editor from Claude
+The project includes **MCP for Unity**, so Claude can open scenes, run these menus, enter Play mode, read the console and take screenshots. See [[Claude and the Unity MCP|Claude-Unity-MCP]].
