@@ -14,7 +14,7 @@
 
 | Object | Purpose |
 |---|---|
-| **Player** | Paladin prefab with `Player_controller`, `HealthSystem`, `SavePlayerData`, `EnemyLockOn`, `DrawAndUndrawWeapons`, `PlayerInput` |
+| **Player** | Player_Base prefab (the dressable character, see [[Player Character and Clothing|Player-Character-and-Clothing]]) with `Player_controller`, `HealthSystem`, `SavePlayerData`, `EnemyLockOn`, `DrawAndUndrawWeapons`, `PlayerInput` |
 | **Main Camera** + **CameraTaerget** | Cinemachine camera rig and `CameraFollow` |
 | **EnemyTarget_Locator** | Lock-on helper |
 | **GlobalVars** | `ObjectsState` (menu open or closed; found by name) + `SceneManager` (pickable-item saves) |

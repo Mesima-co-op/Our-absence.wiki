@@ -42,7 +42,8 @@ The normal game keys work too: **E** pick up and talk, **I/Esc** menu (including
 4. Run **Build Feature Test Lab**, test it, commit the builder and the rebuilt scene together.
 
 ## Notes
-- The lab's player is **Player_Base** (the dressable character). The builder copies the Paladin from Game.unity, then swaps it with **Use Player_Base In Open Scene**.
+- The lab's player is **Player_Base** (the dressable character). The builder copies the player from Game.unity (Player_Base now). If that is ever the Paladin again, the builder swaps it with **Use Player_Base In Open Scene**.
+- Hit a dummy to see the hit effects; run, roll or drop off the one-way ledge to see the dust ([[Combat and Movement Effects|Combat-and-Movement-Effects]]).
 - The lab is in the **build settings** (needed for the death reload and the door). Remove it before a release build.
 - Live enemies see you from about 10 m; the row is 48 m from the spawn, so they stay idle until you walk up.
 - `Aggressive` is missing from `Data/AI/Personalities`. Run **Tools → HTN Enemy AI → Create Personality Presets** and rebuild the lab to add it.

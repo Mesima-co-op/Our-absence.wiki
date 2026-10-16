@@ -12,7 +12,7 @@ The player is a naked, dressable human (**Player_Base**). Clothing is worn piece
 | Weapons | Held by `WeaponSocket_L` / `WeaponSocket_R` in the hands. The sockets match the Paladin's hand orientation, so weapons keep their grip. |
 | Hair | `Hair_SimpleParted` (dark brown), hidden by hoods |
 
-The Paladin prefab still exists and still works.
+Every scene uses Player_Base. The Paladin prefab (scaled ×1.7, about 3 m) still exists but is unused. Enemies, swords and the camera were resized to match the new body.
 
 ## Wearing clothes
 Clothing goes into the existing armour slots:
@@ -69,7 +69,7 @@ The clip speeds in `LocomotionSync` are measured, not typed: **Our Absence → A
 
 ## Scenes
 - **FeatureTestLab** uses Player_Base; the lab builder swaps it in automatically.
-- **Game** and **The Descent** still use the Paladin. To switch one, open it and run **Use Player_Base In Open Scene**. For The Descent, re-running **Populate The Descent** copies the player from Game again.
+- **Game** and **The Descent** use Player_Base too (switched with **Use Player_Base In Open Scene**). Re-running **Populate The Descent** copies the player from Game, which is Player_Base.
 
 ## Assets and licence
 `Assets/ThirdParty/Quaternius/`: *Universal Base Characters* and *Modular Character Outfits – Fantasy* by Quaternius (CC0; the licence files are in the folder). Only the Unity FBX files, their textures, and generated `_MetallicSmoothness` maps for the Standard shader were imported. The female body and outfits are included too but not built into a prefab yet.

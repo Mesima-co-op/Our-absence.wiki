@@ -27,7 +27,7 @@ All tuning lives in an **`EnemyPersonality`** ScriptableObject (`Assets/Data/AI/
 | Coward | 0.10 | 0.90 | Flees on sight |
 | Goul_Willy | n/a | n/a | Tuned for the ghoul enemy |
 
-The other fields cover action weights, combat timing, speeds, ranges (melee 2 m, optimal 4 m, stop chasing 10 m), detection (10 m, 45°), orbit and dodge cooldown. Create new presets with **Tools → HTN Enemy AI → Create Personality Presets**, or **Create → HTN Enemy AI → Personality**.
+The other fields cover action weights, combat timing, speeds, ranges (melee 1.2 m, optimal 2.4 m, stop chasing 10 m; sized for the 2 m enemies and the 1.9 m player), detection (10 m, 45°), orbit and dodge cooldown. Create new presets with **Tools → HTN Enemy AI → Create Personality Presets**, or **Create → HTN Enemy AI → Personality**.
 
 ## Setting up an enemy
 1. Start from `Objects/Examples/Enemy1patrol.prefab` (or `Objects/Characters/Examples/Enemy.prefab`).

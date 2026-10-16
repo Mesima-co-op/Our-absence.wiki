@@ -10,6 +10,7 @@ Custom menus in the Unity editor.
 | **UI → Build Start Menu Scene** | `Editor/Tools/StartMenuSceneBuilder.cs` | Rebuilds `Scenes/Menus/StartMenu.unity` and the overlay panel settings, and puts StartMenu first in the build |
 | **Testing → Build Feature Test Lab** | `Editor/Tools/FeatureTestSceneBuilder.cs` | Rebuilds `Scenes/Testing/FeatureTestLab.unity`; see [[Feature Test Lab|Feature-Test-Lab]] |
 | **Characters → Build Player Base Character** | `Editor/Tools/PlayerCharacterBuilder.cs` | Rebuilds `Player_Base.prefab`, the Quaternius materials and the clothing items, then calibrates; see [[Player Character and Clothing|Player-Character-and-Clothing]] |
+| **Effects → Build Combat And Movement FX** | `Editor/Tools/EffectsBuilder.cs` | Regenerates the hit, blood, swoosh and dust effects and `Resources/FX/FXLibrary`, and adds `MovementFX` to Player_Base and Enemy.prefab; see [[Combat and Movement Effects|Combat-and-Movement-Effects]] |
 | **Characters → Use Player_Base In Open Scene** | `Editor/Tools/PlayerSwapTool.cs` | Replaces the scene's Player with Player_Base and re-points everything that referenced it |
 | **Animation → Calibrate Player Locomotion** | `Editor/Tools/PlayerLocomotionCalibrator.cs` | Measures the walk/run clips on each player prefab and sets `LocomotionSync` and the move speeds |
 | **Items → Register All Items For Saving (Addressables)** | `Editor/Tools/ItemAddressablesSync.cs` | Adds every `InventoryItem` to the `InventoryItems` Addressables label. Run it after creating items. |

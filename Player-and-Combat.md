@@ -1,7 +1,7 @@
 # Player and Combat
 
 ## Player controller
-`Scripts/Player/Player_controller.cs`, on the player prefabs (**Player_Base**, the dressable character, and the older Paladin) together with a `CharacterController`. See [[Player Character and Clothing|Player-Character-and-Clothing]] for the character, clothing and animation sync.
+`Scripts/Player/Player_controller.cs`, on the player prefab (**Player_Base**, the dressable character, used in every scene; the older Paladin prefab is kept but unused) together with a `CharacterController`. See [[Player Character and Clothing|Player-Character-and-Clothing]] for the character, clothing and animation sync.
 
 | Setting | Default | Notes |
 |---|---|---|
@@ -17,7 +17,7 @@
 - Animations are driven by `AnimationManager` (`Scripts/Animation/PlayerAnimationControler.cs`) through the `PlayerAnimator` controller (`Horizontal`, `Vertical`, `speed`, `isAttackingLeft/Right`, `attackType`, `isWeaponDrawn`, `roll`, `dodgeBackwards`).
 
 ## Camera and lock-on
-- `CameraFollow` (`Scripts/Player/Camera/`) smoothly follows `CameraTaerget`; the camera rig is a Cinemachine state-driven camera.
+- `CameraFollow` (`Scripts/Player/Camera/`) smoothly follows `CameraTaerget`; the camera rig is a Cinemachine state-driven camera (`Main Camera (1).prefab`: follow distance 4.1 m, lock-on distance 5.9 m, sized for the 1.9 m player).
 - `EnemyLockOn`: **middle mouse** locks onto an enemy within **10 m** and a **60°** cone (only objects tagged `Enemy` on the target layers). It shows the enemy's crosshair canvas, turns the player toward the target and switches the animator to its strafing layer. It unlocks when the target dies, leaves range or the button is pressed again.
 
 ## Weapons
@@ -28,6 +28,8 @@
   - each enemy is hit **once per swing**;
   - damage = `baseDamage` (20) × the item's `damageModifier`;
   - works when hitting ragdoll bones (it finds the enemy's `HealthSystem` on a parent).
+- Swords are sized for the 1.9 m player (blades about 1 m).
+- Hits make sparks, blood, a short hit stop and a camera kick, and swings leave a swoosh. See [[Combat and Movement Effects|Combat-and-Movement-Effects]].
 
 ## Health, damage and death
 `Scripts/Combat/HealthSystem.cs` is the **single source of truth** for health, on the player and on every enemy.
