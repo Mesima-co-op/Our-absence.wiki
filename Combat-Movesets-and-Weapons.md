@@ -42,6 +42,7 @@ To give a new weapon a style, set **Moveset** on its `InventoryItem`.
   - Each hand attacks on its own masked layer (`AttackRight_layer` / `AttackLeft_layer`, left mirrored). The states are `Hit1–4` and `Rec1–4`, with placeholder clips in `animations/CombatSlots` that an `AnimatorOverrideController` swaps per hand when the equipment changes.
   - **Soft aim:** a step turns the player toward the nearest enemy within 3 m and 75°.
   - **Hit reactions:** a hit of 8+ damage interrupts the combo and plays a hit animation (`HitReact_layer`).
+  - **Layer weights:** the overlay layers (attacks, hit reactions, draw) have weight only while they play something. They fade in and out (`Blend In` / `Blend Out`). ⚠️ A humanoid override layer resting in an empty state at full weight **freezes every bone except the hips**, so never leave such a layer at weight 1.
 - **Hits:** during a step's hit window, an enemy (tagged `Enemy`) is hit if it is inside the moveset's **reach and arc**, or if the **blade touches it** (trigger contact plus a box swept along the blade between frames). Each enemy is hit at most once per step.
   - Damage = weapon `baseDamage` × item `damageModifier` × step `damage`.
   - Fists do 8 × step damage.
