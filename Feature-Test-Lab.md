@@ -26,7 +26,7 @@ The normal game keys work too: **E** pick up and talk, **I/Esc** menu (including
 
 | Where (from spawn) | Station | What to test |
 |---|---|---|
-| Ahead left | **Weapons** | Both swords as pickups (**E**); equip them in LW1/RW1 (**I**); draw and attack |
+| Ahead left | **Weapons** | Short Sword, Rusty Sword, Dragon Tail Sword and Rusty Curved Dagger as pickups (**E**); equip them in LW1/RW1 (**I**); draw, then keep pressing LMB/RMB for each weapon's combo |
 | Ahead | **Training dummies** | Two enemies with their AI off. **1000 HP** for lock-on and hit testing; **40 HP** dies in two sword hits and falls as a ragdoll |
 | Ahead right | **Campfire** | Stand in it: 5 damage per second, with the HUD bar updating |
 | Left (past the weapons) | **Wardrobe** sign | **G** gives the 9 clothing items; wear them from **I → Equipment** (Helmet, Chestplate, Gauntlets, Leggings, Boots), or press **O**. Details: [[Player Character and Clothing|Player-Character-and-Clothing]] |

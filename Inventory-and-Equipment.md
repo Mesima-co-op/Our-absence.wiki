@@ -1,7 +1,7 @@
 # Inventory and Equipment
 
 ## Items
-- **Definitions** are `InventoryItem` ScriptableObjects in `Assets/Data/Items/` (create with **Create → Item → create new Item**): name, `ItemType`, category, **ItemID**, icon, the world prefab (`objectRef`), stacking and durability.
+- **Definitions** are `InventoryItem` ScriptableObjects in `Assets/Data/Items/` (create with **Create → Item → create new Item**): name, `ItemType`, category, **ItemID**, icon, the world prefab (`objectRef`), stacking and durability, and for weapons the **Moveset** (how it fights; see [[Combat Movesets and Weapons|Combat-Movesets-and-Weapons]]).
 - **Instances** in the world or inventory are `ItemDataInstance` components (quantity, durability, equipped slot, favourite, enchantment, `damageModifier`).
 - **Loading:** `ItemsManager` loads all definitions through **Addressables** with the label **`InventoryItems`**.
 
@@ -18,6 +18,8 @@ Inventory tabs: Weapons, Armor, Ammunition, Magic Items, Quick Items, Miscellane
 |---|---|---|
 | 1 | Simple short sword | `Objects/Items/Weapons/GameObjects/ShortSword1` |
 | 2 | Rusty Sword | `Objects/Items/Weapons/GameObjects/RustyShortSword` (starter weapon in The Descent) |
+| 3 | Dragon Tail Sword (heavy, Heavy moveset) | `Objects/Items/Weapons/GameObjects/DragonTailSword` |
+| 4 | Rusty Curved Dagger (light, Dagger moveset) | `Objects/Items/Weapons/GameObjects/RustyCurvedDagger` |
 | 101–104 | Peasant Shirt, Sleeves, Trousers, Shoes | Clothing, `Data/Items/Clothing/` |
 | 105–109 | Ranger Hood, Tunic, Bracers, Trousers, Boots | Clothing, `Data/Items/Clothing/` |
 

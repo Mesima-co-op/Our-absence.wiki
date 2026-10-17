@@ -1,0 +1,63 @@
+# Combat Movesets and Weapons
+
+Each weapon fights in its own style. Repeated presses chain a **combo** whose animations, timing, damage, reach and grip are matched to the weapon.
+
+## Controls
+- **LMB** = left hand (LW1), **RMB** = right hand (RW1).
+- The first press draws the weapon from the back. Keep pressing to chain the next step: a press during a swing is buffered (0.45 s) and plays once the swing's chain point is reached.
+- **Moving cancels the recovery** at the end of a combo.
+- With no weapon in that hand, the player punches (unarmed moveset).
+
+## Movesets (`Assets/Data/Combat/Moveset_*.asset`)
+| Moveset | Used by | Combo | Reach / arc |
+|---|---|---|---|
+| Unarmed | bare hands | Jab, cross, hook | 0.95 m / 70° |
+| Sword | Short Sword (1), Rusty Sword (2) | Sword Regular A, B, C | 1.5 m / 70° |
+| Dagger | Rusty Curved Dagger (4) | Fast slash, slash, hook finisher (reverse grip) | 1.15 m / 70° |
+| Heavy | Dragon Tail Sword (3) | 4-hit heavy combo; the last hit does ×1.8 | 1.85 m / 85° |
+
+Each **step** has:
+
+| Field | Meaning |
+|---|---|
+| `clip` / `recovery` | The attack animation (right-handed; mirrored for the left hand) and an optional recovery played when the combo ends there |
+| `speed` | Playback speed |
+| `damage` | Multiplier on the weapon's base damage |
+| `hitStart` / `hitEnd` | Part of the clip (0–1) in which the swing can hit. The builder measures it: the hand must be in front of the body and moving fast. |
+| `chainFrom` | From this point the next buffered press starts the next step |
+| `lunge` | Metres stepped forward during the swing. The lunge stops 0.75 m from the enemy. |
+
+Moveset-wide fields:
+- `bladeInFist`: how the blade points out of the fist, calibrated so the blade sweeps the space in front of the player.
+- `reach` and `arc`: the size of the swing.
+- `inputBuffer`: how long a press is remembered.
+
+To give a new weapon a style, set **Moveset** on its `InventoryItem`.
+
+## How it works
+- **Animations:** Quaternius **Universal Animation Library 1 + 2** (CC0, `Assets/ThirdParty/Quaternius/UniversalAnimationLibrary`), the **root-motion** (`_RM`) files. They're imported as humanoid on the player's avatar:
+  - root turning and XZ movement are left as root motion, so the skeleton itself twists and steps; the whole body no longer turns as one block;
+  - Y is based on the feet, so crouched attacks stay grounded.
+- **`PlayerCombat`** (`Scripts/Combat/PlayerCombat.cs`, on Player_Base):
+  - Each hand attacks on its own masked layer (`AttackRight_layer` / `AttackLeft_layer`, left mirrored). The states are `Hit1–4` and `Rec1–4`, with placeholder clips in `animations/CombatSlots` that an `AnimatorOverrideController` swaps per hand when the equipment changes.
+  - **Soft aim:** a step turns the player toward the nearest enemy within 3 m and 75°.
+  - **Hit reactions:** a hit of 8+ damage interrupts the combo and plays a hit animation (`HitReact_layer`).
+- **Hits:** during a step's hit window, an enemy (tagged `Enemy`) is hit if it is inside the moveset's **reach and arc**, or if the **blade touches it** (trigger contact plus a box swept along the blade between frames). Each enemy is hit at most once per step.
+  - Damage = weapon `baseDamage` × item `damageModifier` × step `damage`.
+  - Fists do 8 × step damage.
+
+## Weapons
+| ID | Item | Type | Base damage | Prefab |
+|---|---|---|---|---|
+| 3 | Dragon Tail Sword | Heavy weapon | 30 | `Objects/Items/Weapons/GameObjects/DragonTailSword` |
+| 4 | Rusty Curved Dagger | Light weapon | 14 | `Objects/Items/Weapons/GameObjects/RustyCurvedDagger` |
+
+The builder straightens each model so the blade runs along +Y with the handle at the origin, adds a `Grip`, a box collider and pickup components, and renders an inventory icon.
+
+## Rebuilding / tuning
+- Tune values by hand in the moveset assets. They take effect in Play mode at the next equip.
+- **Our Absence → Combat → Build Weapons And Movesets** (`Editor/Tools/WeaponsAndMovesetsBuilder.cs`) rebuilds everything: clip import settings, measured hit windows, blade calibration, the animator layers, the weapon prefabs, items and icons, and PlayerCombat on Player_Base. It **overwrites** the moveset assets.
+
+## Known limits
+- The Dragon Tail Sword has no texture (retinted material) and both new models are high-poly (115k and 61k vertices).
+- Test it in the [[Feature Test Lab|Feature-Test-Lab]] weapon rack.

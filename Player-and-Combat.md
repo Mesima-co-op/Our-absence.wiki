@@ -24,13 +24,13 @@
 - Equip a weapon in the **LW1 / RW1** equipment slots (see [[Inventory and Equipment|Inventory-and-Equipment]]).
 - An equipped weapon rests **on the back**, diagonally, with its handle over the shoulder (`BackSocket_R` / `BackSocket_L` on the upper chest). Two weapons cross in an X.
 - The first attack press **draws** it (`DrawAndUndrawWeapons`): the draw animation plays and the hand takes the weapon 0.3 s in (`drawGrabDelay`). Later presses attack. **U** puts both weapons back on the back. Unequipping removes the weapon; weapons restored from a save appear on the back.
-- Held weapons are placed by their **grip** (`WeaponGrip`: a `Grip` child at the middle of the handle, +Z toward the tip). The pose comes from the hand's finger bones: blade out of the thumb side, edge toward the knuckles. To adjust how a weapon sits, move its `Grip` child in the prefab.
+- Held weapons are placed by their **grip** (`WeaponGrip`: a `Grip` child at the middle of the handle, +Z toward the tip). The pose comes from the hand's finger bones: blade out of the thumb side, edge toward the knuckles. The blade direction comes from the moveset (`bladeInFist`), so it points the way that weapon's animations swing it. To adjust how a weapon sits, move its `Grip` child in the prefab.
 - Carried weapons' colliders are **triggers**, so they hit enemies without pushing them. A sheathed weapon's colliders are off, and it deals no damage (`WeaponDamageSystem.Sheathed`).
-- **Animations:** armed movement uses the same idle/walk/run as unarmed. Each hand attacks on its own masked layer (`AttackRight_layer`, `AttackLeft_layer`), so the other arm keeps following the body. The left sword attack is the right one mirrored. LMB = left hand (LW1), RMB = right hand (RW1); without a weapon in that hand it's a punch.
+- **Attacks and combos:** each weapon has its own combo (moveset), with hit windows, lunge, soft aim and hit reactions. See [[Combat Movesets and Weapons|Combat-Movesets-and-Weapons]]. Armed movement uses the same idle/walk/run as unarmed. Each hand attacks on its own masked layer, so the other arm keeps following the body. LMB = left hand (LW1), RMB = right hand (RW1); without a weapon in that hand it's a punch.
 - **Player weapon damage** (`Scripts/Combat/WeaponDamageSystem.cs`, on the weapon prefab):
-  - only while the player is in an attack animation;
-  - each enemy is hit **once per swing**;
-  - damage = `baseDamage` (20) × the item's `damageModifier`;
+  - only inside the combo step's hit window; anything in the swing's reach and arc, or touched by the blade, is hit;
+  - each enemy is hit **once per step**;
+  - damage = `baseDamage` × the item's `damageModifier` × the step's damage multiplier;
   - works when hitting ragdoll bones (it finds the enemy's `HealthSystem` on a parent).
 - Swords are sized for the 1.9 m player (blades about 1 m).
 - Hits make sparks, blood, a short hit stop and a camera kick, and swings leave a swoosh. See [[Combat and Movement Effects|Combat-and-Movement-Effects]].
