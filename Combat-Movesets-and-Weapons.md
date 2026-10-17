@@ -61,6 +61,7 @@ To give a new weapon a style, set **Moveset** on its `InventoryItem`.
 The builder straightens each model so the blade runs along +Y with the handle at the origin, adds a `Grip`, a box collider and pickup components, and renders an inventory icon.
 
 ## Rebuilding / tuning
+- To see and tune every step live, use the [[Animation Test Ground|Animation-Test-Ground]].
 - Tune values by hand in the moveset assets. They take effect in Play mode at the next equip.
 - **Our Absence → Combat → Build Weapons And Movesets** (`Editor/Tools/WeaponsAndMovesetsBuilder.cs`) rebuilds everything: clip import settings, measured hit windows, blade calibration, the animator layers, the weapon prefabs, items and icons, and PlayerCombat on Player_Base. It **overwrites** the moveset assets.
 

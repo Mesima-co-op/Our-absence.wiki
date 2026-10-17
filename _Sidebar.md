@@ -28,6 +28,7 @@
 - [[World Generator|World-Generator]]
 - [[Scenes|Scenes]]
 - [[Feature Test Lab|Feature-Test-Lab]]
+- [[Animation Test Ground|Animation-Test-Ground]]
 - [[Editor Tools|Editor-Tools]]
 - [[Claude and the Unity MCP|Claude-Unity-MCP]]
 - [[Known Issues|Known-Issues]]
