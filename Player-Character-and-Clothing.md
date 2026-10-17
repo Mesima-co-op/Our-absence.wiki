@@ -9,7 +9,8 @@ The player is a naked, dressable human (**Player_Base**). Clothing is worn piece
 | Model | Quaternius *Universal Base Characters*: `Superhero_Male_FullBody` (CC0), about 1.9 m tall, scale 1 |
 | Rig | Humanoid; it plays the same `PlayerAnimator` clips as the Paladin did |
 | Components | Everything the Paladin player had: `Player_controller`, `PlayerInput`, `AnimationManager`, `HealthSystem`, `LocomotionSync`, `EnemyLockOn`, `SavePlayerData`, `DrawAndUndrawWeapons`, `RigBuilder` (pick-up hand IK), plus `CharacterOutfit` |
-| Weapons | Held by `WeaponSocket_L` / `WeaponSocket_R` in the hands. The sockets match the Paladin's hand orientation, so weapons keep their grip. |
+| Weapons | Held by `WeaponSocket_L` / `WeaponSocket_R` in the hands and placed by each weapon's `Grip` point. Sheathed on `BackSocket_L` / `BackSocket_R` (upper chest). See [[Player and Combat|Player-and-Combat]]. |
+| Feet | CharacterController center 0.963, so the soles touch the ground (within about 1 cm when idle or walking) |
 | Hair | `Hair_SimpleParted` (dark brown), hidden by hoods |
 
 Every scene uses Player_Base. The Paladin prefab (scaled ×1.7, about 3 m) still exists but is unused. Enemies, swords and the camera were resized to match the new body.
@@ -36,7 +37,8 @@ Numbers are item IDs. **Boots** is a new `ItemType`.
 - **`InventoryItem.Wearable`** links an armour item to its `OutfitPiece` (items in `Data/Items/Clothing/`).
 - **`EquipmentControl.OnEquipmentChanged`** is a new event that fires on every equip and unequip, including when a save is loaded.
 - **`CharacterOutfit`** (on the player) listens to that event. It copies the piece's skinned meshes onto the player and binds them to the player's bones by name. It then hides the naked skin underneath.
-- **Hiding skin:** a body vertex is hidden only when a clothing triangle lies right over it (measured in the bind pose). So 3/4 trousers show the calves, and a sleeveless tunic shows the arms, with no skin poking through. The piece's `hides` regions limit what it may hide; a hood never hides the face. The first time a piece is worn this takes about 0.3 s, then it's cached.
+- **Hiding skin:** a body vertex counts as covered when a clothing triangle lies right over it (within 6 cm, measured in the bind pose). A body triangle is removed only when all three corners are covered, and covered skin is pulled 2 cm inward, so the edges of sleeves and collars slope under the cloth with no gaps. So 3/4 trousers show the calves, and a sleeveless tunic shows the arms, with no skin poking through.
+- **No culling holes:** clothing, body, eyes and hair recalculate their bounds from the animated bones (`updateWhenOffscreen`), so a piece never disappears mid-roll while the skin under it is hidden. The piece's `hides` regions limit what it may hide; a hood never hides the face. The first time a piece is worn this takes about 0.3 s, then it's cached.
 
 ### Adding new clothing
 1. Import an FBX rigged to the Quaternius base skeleton. The Quaternius *Modular Character Outfits* packs work as they are. Turn on **Read/Write**.

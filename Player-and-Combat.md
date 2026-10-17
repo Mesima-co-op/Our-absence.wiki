@@ -22,7 +22,11 @@
 
 ## Weapons
 - Equip a weapon in the **LW1 / RW1** equipment slots (see [[Inventory and Equipment|Inventory-and-Equipment]]).
-- The first attack press **draws** the weapon (`DrawAndUndrawWeapons`), which spawns the weapon model in the hand. Its colliders become **triggers** so it can hit enemies without physically pushing them. **U** sheathes it.
+- An equipped weapon rests **on the back**, diagonally, with its handle over the shoulder (`BackSocket_R` / `BackSocket_L` on the upper chest). Two weapons cross in an X.
+- The first attack press **draws** it (`DrawAndUndrawWeapons`): the draw animation plays and the hand takes the weapon 0.3 s in (`drawGrabDelay`). Later presses attack. **U** puts both weapons back on the back. Unequipping removes the weapon; weapons restored from a save appear on the back.
+- Held weapons are placed by their **grip** (`WeaponGrip`: a `Grip` child at the middle of the handle, +Z toward the tip). The pose comes from the hand's finger bones: blade out of the thumb side, edge toward the knuckles. To adjust how a weapon sits, move its `Grip` child in the prefab.
+- Carried weapons' colliders are **triggers**, so they hit enemies without pushing them. A sheathed weapon's colliders are off, and it deals no damage (`WeaponDamageSystem.Sheathed`).
+- **Animations:** armed movement uses the same idle/walk/run as unarmed. Each hand attacks on its own masked layer (`AttackRight_layer`, `AttackLeft_layer`), so the other arm keeps following the body. The left sword attack is the right one mirrored. LMB = left hand (LW1), RMB = right hand (RW1); without a weapon in that hand it's a punch.
 - **Player weapon damage** (`Scripts/Combat/WeaponDamageSystem.cs`, on the weapon prefab):
   - only while the player is in an attack animation;
   - each enemy is hit **once per swing**;
