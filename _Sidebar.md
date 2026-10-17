@@ -19,6 +19,7 @@
 - [[Player and Combat|Player-and-Combat]]
 - [[Player Character and Clothing|Player-Character-and-Clothing]]
 - [[Combat Movesets and Weapons|Combat-Movesets-and-Weapons]]
+- [[Stats and Stamina|Stats-and-Stamina]]
 - [[Combat and Movement Effects|Combat-and-Movement-Effects]]
 - [[Enemy AI|Enemy-AI]]
 - [[Inventory and Equipment|Inventory-and-Equipment]]

@@ -32,7 +32,8 @@ The game does **not** save while the player is dead, or before the save has been
 ## What is restored on load
 1. **Position:** only if the save was made in the same scene (`player_state.scene`); otherwise the player starts at the scene's spawn.
 2. **Inventory and equipment:** after all scripts have started (one frame later). That ordering matters: restoring earlier got wiped by the inventory UI's own setup.
-3. **Pickable items:** the saved list replaces the items placed in the scene, so picked-up items stay gone and dropped items reappear where they were left.
+3. **Stats:** attributes and experience (`stats`); older saves keep the defaults. See [[Stats and Stamina|Stats-and-Stamina]].
+4. **Pickable items:** the saved list replaces the items placed in the scene, so picked-up items stay gone and dropped items reappear where they were left.
 
 ## Safety
 - Files are written to `*.tmp` first and then swapped in, so a crash mid-save can't corrupt a slot.

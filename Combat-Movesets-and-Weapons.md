@@ -34,6 +34,7 @@ Moveset-wide fields:
 - `bladeInFist`: how the blade points out of the fist, calibrated so the blade sweeps the space in front of the player.
 - `reach` and `arc`: the size of the swing.
 - `inputBuffer`: how long a press is remembered.
+- `staminaPerAttack`: stamina per attack × the step's damage (unarmed 8, sword 14, dagger 9, heavy 22). Out of stamina, presses do nothing and the combo ends; see [[Stats and Stamina|Stats-and-Stamina]].
 
 To give a new weapon a style, set **Moveset** on its `InventoryItem`.
 

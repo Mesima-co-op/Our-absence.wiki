@@ -18,6 +18,7 @@ Shown in the top-right corner (`Scripts/Testing/FeatureTestHelper.cs`).
 | **P** | Teleport back to the spawn |
 | **M** | Complete the test mission (`test_mission`): the NPC's dialogue changes |
 | **O** | Cycle outfits on the player: naked → Peasant → Ranger (a quick look; doesn't change the Equipment menu) |
+| **L** | Level up: earns one level's experience and spends it on Vigor → Endurance → Strength → Agility in turn (the panel shows level, attributes, XP and stamina) |
 | **F9** | Wipe the test save and reload the lab |
 
 The normal game keys work too: **E** pick up and talk, **I/Esc** menu (including *Save & Quit*), **F5** save, mouse buttons to attack, **middle mouse** to lock on, **U** to sheathe. See [[Controls|Controls]].

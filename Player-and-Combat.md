@@ -35,6 +35,9 @@
 - Swords are sized for the 1.9 m player (blades about 1 m).
 - Hits make sparks, blood, a short hit stop and a camera kick, and swings leave a swoosh. See [[Combat and Movement Effects|Combat-and-Movement-Effects]].
 
+## Stamina and stats
+Attacks, rolls and sprinting cost **stamina**; an empty bar exhausts the player until a quarter is back. Attributes (Vigor, Endurance, Strength, Agility) set max health, max stamina, damage and costs, and level up with experience. See [[Stats and Stamina|Stats-and-Stamina]].
+
 ## Health, damage and death
 `Scripts/Combat/HealthSystem.cs` is the **single source of truth** for health, on the player and on every enemy.
 
